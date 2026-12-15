@@ -14,6 +14,8 @@ import moon from './icons/moon.svg'
 import user from './icons/user.svg'
 import briefcase from './icons/briefcase.svg'
 import chevron from './icons/chevron.svg'
+import { DesignStudio } from './labels.jsx'
+import { PenTool } from 'lucide-react'
 
 const PAGES = [
   { id: 'overview', title: 'Overview', icon: gauge },
@@ -58,6 +60,7 @@ export default function App() {
   const [insights, setInsights] = useState(true)
   const [env, setEnv] = useState('All')
   const [iter, setIter] = useState(6)
+  const [mod, setMod] = useState('gov')
   const p = PAGES.find((x) => x.id === page)
   const meta = runMeta(run, env)
   const go = (id, r) => { setPage(id); if (r) setRun(r) }
@@ -71,10 +74,10 @@ export default function App() {
       <div className="shell">
         <nav className="menu">
           {iter === 7 ? PAGES.map((x) => <button key={x.id} title={x.title} className={x.id === page ? 'on' : ''} onClick={() => setPage(x.id)}><Icon src={x.icon} size={20} /></button>)
-            : <button className="on" title="API Governance"><Icon src={gauge} size={20} /></button>}
+            : <><button className={mod==='gov'?'on':''} onClick={() => setMod('gov')} title="API Governance"><Icon src={gauge} size={20} /></button><button className={mod==='ds'?'on':''} onClick={() => setMod('ds')} title="Design Studio"><PenTool size={18} /></button></>}
           <button className="menu-bottom" title="Theme"><Icon src={moon} size={20} /></button>
         </nav>
-        <main>
+        {mod === 'ds' ? <DesignStudio /> : <main>
           {true ? <PageHeader4 env={env} setEnv={setEnv} page={page} setPage={setPage} pages={PAGES} hideTabs={iter === 7} /> : (
           <div className="page-head">
             <div>
@@ -148,7 +151,7 @@ export default function App() {
               </>
             )}
           </div>
-        </main>
+        </main>}
       </div>
     </div>
   )

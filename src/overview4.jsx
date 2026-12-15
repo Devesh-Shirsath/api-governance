@@ -6,6 +6,7 @@ import { ENVS, RESOURCE_TYPES, SERVICE_TYPES, SOURCE_TYPES, getRows, pct, trend 
 import { useSummary } from './overview2.jsx'
 import { useWidth } from './components.jsx'
 import { SettingsButton } from './settings.jsx'
+import { NextRun } from './nextRun.jsx'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -59,11 +60,7 @@ export function PageHeader4({ env, setEnv, page, setPage, pages, hideTabs }) {
             {ENVS.map((e) => <SelectItem key={e} value={e}>{e}</SelectItem>)}
           </SelectContent>
         </Select>
-        <div className="flex h-9 items-center gap-2 rounded-md border px-3 text-sm whitespace-nowrap shadow-xs">
-          <CalendarClock className="size-4 text-muted-foreground" />
-          <span className="text-muted-foreground">Next run</span>
-          <span className="font-medium text-foreground">24 Jul 2026, 9:28 AM</span>
-        </div>
+        <NextRun />
         <SettingsButton />
       </div>
     </div>
